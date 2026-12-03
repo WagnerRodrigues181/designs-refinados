@@ -9,7 +9,7 @@ window.SITE_CONFIG = {
 
   // WhatsApp com DDI + DDD, só números. Ex.: "5532999998888"
   // ⚠️ TROQUE ANTES DE DIVULGAR — todos os botões usam este número.
-  whatsapp: "5532900000000",
+  whatsapp: "5532999996976",
 
   // Instagram sem o @ (deixe "" para esconder)
   instagram: "designsrefinados",
