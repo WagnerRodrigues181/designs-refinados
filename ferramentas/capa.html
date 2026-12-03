@@ -30,6 +30,7 @@
   }
   .name.serif { font-family: "Cormorant Garamond", serif; font-weight: 600; font-style: italic; }
   .flourish { width: 420px; height: 26px; margin: 18px auto 14px; color: var(--t); opacity: .85; }
+  .logo { width: 560px; height: 560px; object-fit: cover; border-radius: 50%; margin: -30px 0 -10px; }
   .slogan { font-family: "Manrope", sans-serif; font-weight: 500; color: var(--t); font-size: 38px; letter-spacing: .04em; opacity: .95; }
 
   .title { position: absolute; top: 1150px; left: 50%; transform: translateX(-50%); white-space: nowrap; text-align: center; font-size: 190px; font-weight: 600; font-style: italic; line-height: 1; }
@@ -70,7 +71,8 @@
     preto:     { bg: "#ece5d9", bg2: "#f7f2ea", p: "#1f1b19", p2: "#38302b", t: "#e9cf98", a: "#b89552" },
     lavanda:   { bg: "#efe9f5", bg2: "#f8f5fb", p: "#5f4483", p2: "#7a5aa3", t: "#fbf7ff", a: "#c8b3e0" },
     terracota: { bg: "#f5e6dc", bg2: "#fbf2ec", p: "#9c4a2b", p2: "#b9603d", t: "#fbefe3", a: "#e2a682" },
-    menta:     { bg: "#e5f2ee", bg2: "#f3faf7", p: "#2f6b5e", p2: "#3f8775", t: "#f6fbf8", a: "#9fd1c2" }
+    menta:     { bg: "#e5f2ee", bg2: "#f3faf7", p: "#2f6b5e", p2: "#3f8775", t: "#f6fbf8", a: "#9fd1c2" },
+    may:       { bg: "#f6e6e0", bg2: "#fcf4f1", p: "#5c382c", p2: "#5c382c", t: "#f4d3ca", a: "#e2b4a8" }
   };
   const ICONES = {
     chapeu:  '<path d="M30 62 C14 60 14 38 30 38 C30 22 50 18 56 30 C64 20 84 26 78 42 C92 46 86 64 70 62"/><path d="M32 62 L36 84 L64 84 L68 62"/><path d="M40 66 L44 84 M50 64 L50 84 M60 66 L56 84"/>',
@@ -90,12 +92,25 @@
   nameEl.textContent = d.nome || "Seu Negócio";
   if (d.fonte === "serif") nameEl.classList.add("serif");
   document.getElementById("slogan").textContent = d.slogan || "";
+  if (d.logo) {
+    const arch = document.querySelector(".arch");
+    arch.style.background = pal.p;
+    document.getElementById("icon").remove();
+    nameEl.remove();
+    document.querySelector(".flourish").remove();
+    const img = document.createElement("img");
+    img.className = "logo"; img.src = d.logo;
+    arch.insertBefore(img, arch.firstChild);
+  }
   document.getElementById("title").textContent = d.titulo || "Cardápio";
   document.getElementById("cats").textContent = d.categorias || "Bolos · Doces · Salgados";
   document.getElementById("pill").textContent = d.chamada || "Encomendas pelo WhatsApp";
   document.getElementById("credit").textContent = d.credito === false ? "" : "prévia por Designs Refinados";
 
-  document.fonts.ready.then(() => {
+  document.fonts.ready.then(async () => {
+    const lg = document.querySelector(".logo");
+    if (lg && !lg.complete) await new Promise(r => lg.onload = r);
+    if (!document.body.contains(nameEl)) { document.body.dataset.ready = "1"; return; }
     // Ajusta o nome para caber em até 2 linhas
     const max = 700;
     let size = 170;

@@ -31,6 +31,17 @@ const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().repla
     const capa = path.join(outDir, s + "-capa.png");
     const mock = path.join(outDir, s + "-mockup.png");
 
+    if (n.logo && !/^file:/.test(n.logo)) n.logo = "file://" + path.resolve(__dirname, n.logo);
+    let pagina = null;
+    if (n.pagina) {
+      pagina = path.join(outDir, s + "-pagina.png");
+      const pp = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+      await pp.goto("file://" + path.join(__dirname, "pagina.html") + "#" + encodeURIComponent(JSON.stringify(n)));
+      await pp.waitForSelector("body[data-ready='1']", { timeout: 20000 });
+      await pp.screenshot({ path: pagina });
+      await pp.close();
+    }
+
     const p1 = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
     await p1.goto("file://" + path.join(__dirname, "capa.html") + "#" + encodeURIComponent(JSON.stringify(n)));
     await p1.waitForSelector("body[data-ready='1']", { timeout: 20000 });
@@ -38,7 +49,7 @@ const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().repla
     await p1.close();
 
     const p2 = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
-    await p2.goto("file://" + path.join(__dirname, "mockup.html") + "#" + encodeURIComponent(JSON.stringify({ ...n, capaArquivo: "file://" + capa })));
+    await p2.goto("file://" + path.join(__dirname, "mockup.html") + "#" + encodeURIComponent(JSON.stringify({ ...n, capaArquivo: "file://" + capa, paginaArquivo: pagina ? "file://" + pagina : undefined })));
     await p2.waitForSelector("body[data-ready='1']", { timeout: 20000 });
     await p2.screenshot({ path: mock });
     await p2.close();
