@@ -33,8 +33,11 @@ Mostra uma saudação com o nome do negócio e coloca o nome na mensagem pronta 
 
 ## Kit de vendas
 
-Roteiros de mensagem, follow-ups e respostas para objeções: [`docs/kit-prospeccao.md`](docs/kit-prospeccao.md)
-(a pasta `docs/` não é publicada no site).
+- Abordagem por WhatsApp (Google Maps), com ficha por negócio: [`docs/abordagem-whatsapp.md`](docs/abordagem-whatsapp.md)
+- Roteiros gerais, follow-ups e objeções: [`docs/kit-prospeccao.md`](docs/kit-prospeccao.md)
+- Gerador de capa-presente e mockup: `node ferramentas/gerar.js ferramentas/negocios.json`
+
+(as pastas `docs/` e `ferramentas/` não são publicadas no site).
 
 ## Estrutura
 
