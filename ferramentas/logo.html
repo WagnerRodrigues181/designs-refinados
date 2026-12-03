@@ -68,8 +68,26 @@
 
   document.fonts.ready.then(() => {
     const t = document.getElementById("nome");
+    const sub = document.getElementById("sub");
+    const orn = sub.nextElementSibling;
     let size = 210;
+    const words = d.nome.trim().split(/\s+/);
+    // Nome longo: quebra em duas linhas em vez de encolher demais
+    while (t.getBBox().width > 640 && size > 150) { size -= 6; t.setAttribute("font-size", size); }
+    if (t.getBBox().width > 640 && words.length > 1) {
+      const mid = Math.ceil(words.length / 2);
+      t.textContent = "";
+      [words.slice(0, mid).join(" "), words.slice(mid).join(" ")].forEach((line, i) => {
+        const ts = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        ts.setAttribute("x", cx); ts.setAttribute("dy", i ? "0.92em" : "0");
+        ts.textContent = line; t.appendChild(ts);
+      });
+      size = 170; t.setAttribute("font-size", size); t.setAttribute("y", 520);
+      sub.setAttribute("y", 760); orn.setAttribute("transform", "translate(540 815)");
+    }
     while (t.getBBox().width > 640 && size > 90) { size -= 6; t.setAttribute("font-size", size); }
+    let ss = 40, ls = 14;
+    while (sub.getBBox().width > 560 && ss > 22) { ss -= 2; ls = Math.max(4, ls - 1); sub.setAttribute("font-size", ss); sub.setAttribute("letter-spacing", ls); }
     document.body.dataset.ready = "1";
   });
 </script>
