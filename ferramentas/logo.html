@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Logo-prévia redesenhada (selo). Parâmetros via #JSON:
+     nome, subtitulo, fundo, texto, destaque, creme, icone (fatia | cupcake | bolo), formato (ondulado | circulo) -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@600&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1080px; overflow: hidden; background: transparent; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<svg id="s" width="1080" height="1080" viewBox="0 0 1080 1080"></svg>
+<script>
+  const d = Object.assign({
+    nome: "Seu Negócio", subtitulo: "Cake Design", fundo: "#f9a29a", texto: "#3a2320",
+    destaque: "#ba3b46", creme: "#fff3ea", icone: "fatia", formato: "ondulado"
+  }, JSON.parse(decodeURIComponent(location.hash.slice(1)) || "{}"));
+
+  const cx = 540, cy = 540;
+  function wavy(r, amp, n) {
+    let p = "";
+    for (let i = 0; i <= 720; i++) {
+      const a = (i / 720) * Math.PI * 2;
+      const rr = r + amp * Math.cos(n * a);
+      p += (i ? "L" : "M") + (cx + rr * Math.cos(a)).toFixed(1) + " " + (cy + rr * Math.sin(a)).toFixed(1);
+    }
+    return p + "Z";
+  }
+  const shape = d.formato === "circulo"
+    ? `<circle cx="${cx}" cy="${cy}" r="470" fill="${d.fundo}"/>`
+    : `<path d="${wavy(452, 20, 18)}" fill="${d.fundo}"/>`;
+
+  const ICONES = {
+    fatia: `<g transform="translate(540 250)" stroke="${d.texto}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M-92 40 L92 0 L92 70 L-92 110 Z" fill="${d.creme}"/>
+        <path d="M-92 40 L92 0" fill="none"/>
+        <path d="M-92 72 L92 34" stroke="${d.destaque}" stroke-width="9"/>
+        <path d="M-92 40 C-70 22 -30 6 10 -4 C50 -14 80 -12 92 0" fill="${d.creme}"/>
+        <path d="M-60 34 q8 14 16 0 M-20 25 q8 14 16 0 M20 16 q8 14 16 0 M60 7 q8 14 16 0" fill="none"/>
+        <circle cx="12" cy="-26" r="20" fill="${d.destaque}" stroke="${d.texto}"/>
+        <path d="M12 -46 q6 -20 22 -22" fill="none"/>
+      </g>`,
+    cupcake: `<g transform="translate(540 240)" stroke="${d.texto}" stroke-width="5" stroke-linejoin="round" fill="${d.creme}">
+        <path d="M-60 20 L-44 100 L44 100 L60 20 Z"/>
+        <path d="M-72 20 C-80 -10 -40 -20 -30 -12 C-24 -44 24 -44 30 -12 C40 -20 80 -10 72 20 Z"/>
+        <circle cx="0" cy="-48" r="16" fill="${d.destaque}"/></g>`,
+    bolo: `<g transform="translate(540 240)" stroke="${d.texto}" stroke-width="5" stroke-linejoin="round" fill="${d.creme}">
+        <rect x="-80" y="30" width="160" height="70" rx="8"/><rect x="-50" y="-20" width="100" height="50" rx="8"/>
+        <path d="M-80 52 q20 16 40 0 q20 16 40 0 q20 16 40 0 q20 16 40 0" fill="none" stroke="${d.destaque}"/>
+        <circle cx="0" cy="-38" r="14" fill="${d.destaque}"/></g>`
+  };
+
+  // Nome em até 2 palavras grandes, ajustado à largura
+  document.getElementById("s").innerHTML = `
+    ${shape}
+    <circle cx="${cx}" cy="${cy}" r="392" fill="none" stroke="${d.creme}" stroke-width="4" opacity=".9"/>
+    <circle cx="${cx}" cy="${cy}" r="378" fill="none" stroke="${d.creme}" stroke-width="1.5" opacity=".7"/>
+    ${ICONES[d.icone] || ""}
+    <text id="nome" x="${cx}" y="590" text-anchor="middle" font-family="Great Vibes" font-size="210" fill="${d.texto}">${d.nome.replace(/[<&]/g, "")}</text>
+    <text id="sub" x="${cx}" y="690" text-anchor="middle" font-family="Manrope" font-weight="700" font-size="40" letter-spacing="14" fill="${d.texto}">${d.subtitulo.toUpperCase().replace(/[<&]/g, "")}</text>
+    <g transform="translate(540 750)" stroke="${d.texto}" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M-150 0 C-100 -12 -50 12 -16 0"/><path d="M150 0 C100 -12 50 12 16 0"/>
+      <rect x="-8" y="-8" width="16" height="16" transform="rotate(45)" fill="${d.destaque}" stroke="none"/>
+    </g>`;
+
+  document.fonts.ready.then(() => {
+    const t = document.getElementById("nome");
+    let size = 210;
+    while (t.getBBox().width > 640 && size > 90) { size -= 6; t.setAttribute("font-size", size); }
+    document.body.dataset.ready = "1";
+  });
+</script>
+</body>
+</html>

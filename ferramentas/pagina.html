@@ -18,17 +18,20 @@
   .wrap { position: absolute; inset: 110px 110px 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .badge { width: 190px; height: 190px; border-radius: 50%; background: var(--p); overflow: hidden; display: grid; place-items: center; box-shadow: 0 0 0 6px var(--bg), 0 0 0 9px var(--a); }
   .badge img { width: 118%; height: 118%; object-fit: cover; }
-  h1 { font-size: 150px; font-weight: 600; font-style: italic; line-height: 1; margin-top: 30px; }
+  h1 { font-size: 150px; font-weight: 600; font-style: italic; line-height: 1; margin-top: 30px; white-space: nowrap; text-align: center; }
+  body.selo .badge { width: 260px; height: 260px; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+  body.selo .badge img { width: 100%; height: 100%; object-fit: contain; }
   .orn { width: 460px; height: 30px; margin: 16px 0 10px; }
   .sub { font-size: 46px; font-style: italic; opacity: .85; }
 
   .card { width: 100%; margin-top: 46px; background: rgba(255,255,255,.55); border: 2px solid var(--a); border-radius: 26px; padding: 34px 46px; }
   .sec { font-family: "Manrope", sans-serif; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: 24px; color: var(--p); opacity: .75; margin-bottom: 14px; text-align: center; }
-  .item { display: flex; align-items: baseline; gap: 16px; padding: 24px 0; border-bottom: 1px dashed var(--a); }
+  .item { display: flex; align-items: baseline; gap: 24px; padding: 24px 0; border-bottom: 1px dashed var(--a); }
   .item:last-child { border-bottom: 0; }
   .item .txt { flex: 1; min-width: 0; }
   .item b { display: block; font-size: 50px; font-weight: 600; line-height: 1.05; }
   .item small { display: block; font-family: "Manrope", sans-serif; font-size: 25px; font-weight: 500; opacity: .7; margin-top: 6px; }
+  .item .num { flex: none; align-self: center; width: 64px; height: 64px; border-radius: 50%; background: var(--p); color: var(--bg2); font-size: 38px; font-weight: 700; display: grid; place-items: center; }
   .item .pr { font-family: "Manrope", sans-serif; font-weight: 700; font-size: 38px; white-space: nowrap; }
   .item .pr span { font-size: 24px; margin-right: 4px; }
 
@@ -51,6 +54,7 @@
 <script>
   const PALETAS = {
     may:   { bg: "#f6e6e0", bg2: "#fcf4f1", p: "#5c382c", a: "#e2b4a8" },
+    pris:  { bg: "#fde9e5", bg2: "#fff7f5", p: "#3a2320", a: "#f2a39a" },
     vinho: { bg: "#f3e4df", bg2: "#faf1ed", p: "#7a1f22", a: "#d4a0ac" }
   };
   const n = JSON.parse(decodeURIComponent(location.hash.slice(1)) || "{}");
@@ -60,6 +64,7 @@
   const badge = document.getElementById("badge");
   if (n.logo) { const i = document.createElement("img"); i.src = n.logo; badge.appendChild(i); } else badge.remove();
   document.getElementById("title").textContent = d.titulo || "Doces";
+  if (n.novaLogo) document.body.classList.add("selo");
   document.getElementById("sub").textContent = d.subtitulo || "";
   const cards = document.getElementById("cards");
   (d.secoes || []).forEach(sec => {
@@ -73,13 +78,17 @@
       const pr = document.createElement("div"); pr.className = "pr";
       const cur = document.createElement("span"); cur.textContent = "R$";
       pr.append(cur, it.preco);
-      row.append(t, pr); c.appendChild(row);
+      if (it.n) { const num = document.createElement("div"); num.className = "num"; num.textContent = it.n; row.append(num); }
+      row.append(t); if (it.preco) row.append(pr); c.appendChild(row);
     });
     cards.appendChild(c);
   });
   const note = document.getElementById("note");
   if (d.nota) note.textContent = d.nota; else note.remove();
   document.fonts.ready.then(async () => {
+    const h = document.getElementById("title");
+    let hs = 150;
+    while (h.scrollWidth > 840 && hs > 70) { hs -= 6; h.style.fontSize = hs + "px"; }
     const imgs = [...document.images];
     await Promise.all(imgs.map(i => i.complete ? 1 : new Promise(r => i.onload = r)));
     document.body.dataset.ready = "1";

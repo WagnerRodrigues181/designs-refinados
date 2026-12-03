@@ -6,6 +6,9 @@
 
   Campos de cada negócio no JSON:
     nome        (obrigatório) "Doces da Ana"
+    logo        caminho da logo do cliente (relativo a ferramentas/), ex. "clientes/may-logo.png"
+    novaLogo    { nome, subtitulo, fundo, texto, destaque, creme, icone } → redesenha a logo (logo.html)
+    pagina      { titulo, subtitulo, secoes: [{ nome, itens: [{ nome, desc, preco, n }] }], nota } → página interna
     slogan      "Doces artesanais desde 2015"
     paleta      vinho | chocolate | rosa | salvia | azul | preto | lavanda | terracota | menta
     icone       chapeu | cupcake | bolo | coracao | coxinha | pao | xicara
@@ -31,6 +34,15 @@ const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().repla
     const capa = path.join(outDir, s + "-capa.png");
     const mock = path.join(outDir, s + "-mockup.png");
 
+    if (n.novaLogo) {
+      const lp = path.join(outDir, s + "-logo.png");
+      const pl = await browser.newPage({ viewport: { width: 1080, height: 1080 } });
+      await pl.goto("file://" + path.join(__dirname, "logo.html") + "#" + encodeURIComponent(JSON.stringify(n.novaLogo)));
+      await pl.waitForSelector("body[data-ready='1']", { timeout: 20000 });
+      await pl.screenshot({ path: lp, omitBackground: true });
+      await pl.close();
+      n.logo = "file://" + lp;
+    }
     if (n.logo && !/^file:/.test(n.logo)) n.logo = "file://" + path.resolve(__dirname, n.logo);
     let pagina = null;
     if (n.pagina) {
