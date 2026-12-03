@@ -37,7 +37,7 @@ Gostei tanto que criei uma coisa pra vocês: essa capa de cardápio com o nome d
 ```
 E montei uma página com o nome de vocês mostrando como fica o cardápio completo, igual ao que fiz pra Mirian Quitutes, uma confeitaria aqui da região 👇
 
-https://designs-refinados.vercel.app/?para=[LOJA+COM+MAIS]
+https://designs-refinados.vercel.app/[apelido-da-loja]
 
 Leva 1 minutinho. Me conta o que achou da capa? 🙂
 ```
@@ -181,7 +181,7 @@ Gostei tanto que criei uma coisa pra vocês: essa capa de cardápio com o nome d
 ```
 E montei uma página com o nome de vocês mostrando como fica o cardápio completo, igual ao que fiz pra Mirian Quitutes, uma confeitaria aqui da região 👇
 
-https://designs-refinados.vercel.app/?para=Doces+da+Ana
+https://designs-refinados.vercel.app/doces-da-ana
 
 Leva 1 minutinho. Me conta o que achou da capa? 🙂
 ```

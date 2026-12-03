@@ -71,6 +71,14 @@ window.SITE_CONFIG = {
     }
   ],
 
+  // Links bonitos por cliente: designs-refinados.vercel.app/<apelido>
+  // Apelido: só letras minúsculas sem acento, números e hífen. Valor: nome com acentos.
+  clientes: {
+    "confeitaria-may": "Confeitaria May",
+    "pris-bolos": "Pris Bolos",
+    "delicias-da-flavia": "Delícias da Flávia"
+  },
+
   // Depoimento REAL de cliente. Peça para a Mirian uma frase curta e cole aqui.
   // Enquanto estiver vazio (""), o bloco de depoimento não aparece.
   depoimento: {

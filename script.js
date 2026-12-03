@@ -9,8 +9,20 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Personalização pelo link: ?para=Doces%20da%20Ana ---------- */
+  // Aceita /delicias-da-flavia (link bonito) ou ?para=Nome
   var params = new URLSearchParams(location.search);
-  var para = (params.get("para") || params.get("loja") || "").trim().slice(0, 60);
+  var slugAtual = decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, "")).toLowerCase();
+  var para = (params.get("para") || params.get("loja") || "").trim();
+  var mapa = C.clientes || {};
+  if (!para && /^[a-z0-9-]+$/.test(slugAtual) && slugAtual !== "index") para = slugAtual;
+  if (mapa[para.toLowerCase()]) para = mapa[para.toLowerCase()];
+  else if (/^[a-z0-9-]+$/.test(para) && para.indexOf("-") > -1) {
+    // apelido sem cadastro: "doces-da-ana" -> "Doces da Ana"
+    para = para.split("-").map(function (w, i) {
+      return (i > 0 && /^(da|de|do|das|dos|e)$/.test(w)) ? w : w.charAt(0).toUpperCase() + w.slice(1);
+    }).join(" ");
+  }
+  para = para.slice(0, 60);
   if (para) {
     var g = $("#greeting");
     g.textContent = "Olá, " + para + "! Preparei esta página para te mostrar o que posso fazer pelo seu negócio. 💛";
