@@ -76,7 +76,8 @@ window.SITE_CONFIG = {
   clientes: {
     "confeitaria-may": "Confeitaria May",
     "pris-bolos": "Pris Bolos",
-    "delicias-da-flavia": "Delícias da Flávia"
+    "delicias-da-flavia": "Delícias da Flávia",
+    "bolos-tia-cilda": "Bolos Tia Cilda"
   },
 
   // Depoimento REAL de cliente. Peça para a Mirian uma frase curta e cole aqui.

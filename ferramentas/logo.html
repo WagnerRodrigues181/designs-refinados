@@ -50,8 +50,34 @@
     bolo: `<g transform="translate(540 240)" stroke="${d.texto}" stroke-width="5" stroke-linejoin="round" fill="${d.creme}">
         <rect x="-80" y="30" width="160" height="70" rx="8"/><rect x="-50" y="-20" width="100" height="50" rx="8"/>
         <path d="M-80 52 q20 16 40 0 q20 16 40 0 q20 16 40 0 q20 16 40 0" fill="none" stroke="${d.destaque}"/>
-        <circle cx="0" cy="-38" r="14" fill="${d.destaque}"/></g>`
+        <circle cx="0" cy="-38" r="14" fill="${d.destaque}"/></g>`,
+    // Retrato da confeiteira (cabelo chanel + chapéu de chef) num medalhão — o chapéu "escapa" do círculo
+    chef: `<g transform="translate(540 0)" stroke-linejoin="round" stroke-linecap="round">
+        <defs><clipPath id="med"><circle cx="0" cy="318" r="118"/></clipPath></defs>
+        <circle cx="0" cy="318" r="122" fill="${d.destaque}" stroke="${d.creme}" stroke-width="8"/>
+        <g clip-path="url(#med)">
+          <path d="M-74 372 C-86 345 -84 300 -62 268 L62 268 C84 300 86 345 74 372 C66 384 50 382 44 372 L-44 372 C-50 382 -66 384 -74 372 Z" fill="${d.cabelo || "#2b2233"}"/>
+          <rect x="-15" y="350" width="30" height="34" fill="${d.pele || "#e8b791"}"/>
+          <path d="M-130 470 C-128 410 -86 388 -40 380 L40 380 C86 388 128 410 130 470 Z" fill="${d.creme}" stroke="${d.texto}" stroke-width="4"/>
+          <path d="M-28 380 L0 410 L28 380" fill="none" stroke="${d.texto}" stroke-width="4"/>
+          <circle cx="-17" cy="425" r="5" fill="${d.texto}"/><circle cx="17" cy="425" r="5" fill="${d.texto}"/>
+          <ellipse cx="0" cy="316" rx="48" ry="56" fill="${d.pele || "#e8b791"}"/>
+          <path d="M-62 312 C-60 284 -34 268 -2 268 C-8 286 -30 300 -44 306 C-20 304 18 292 34 272 C52 282 62 296 62 312 L64 256 L-64 256 Z" fill="${d.cabelo || "#2b2233"}"/>
+          <path d="M-27 324 q9 -8 18 0 M9 324 q9 -8 18 0" fill="none" stroke="${d.cabelo || "#2b2233"}" stroke-width="4.5"/>
+          <circle cx="-29" cy="343" r="9" fill="#ef8fb0" opacity=".5"/><circle cx="29" cy="343" r="9" fill="#ef8fb0" opacity=".5"/>
+          <path d="M-11 352 q11 10 22 0" fill="none" stroke="${d.texto}" stroke-width="4.5"/>
+        </g>
+        <path d="M-56 244 C-94 238 -98 186 -64 176 C-70 138 -22 122 -4 148 C10 118 64 126 60 166 C96 170 98 230 56 244 Z" fill="${d.creme}" stroke="${d.texto}" stroke-width="4.5"/>
+        <path d="M-24 242 C-28 224 -28 208 -24 194 M0 242 L0 190 M24 242 C28 224 28 208 24 194" fill="none" stroke="${d.texto}" stroke-width="2.5" opacity=".45"/>
+        <rect x="-58" y="236" width="116" height="34" rx="8" fill="${d.creme}" stroke="${d.texto}" stroke-width="4.5"/>
+      </g>`
   };
+  // Batedor e espátula cruzados (ornamento sob o nome)
+  const UTENSILIOS = `
+      <g transform="rotate(-32)"><path d="M0 4 C-17 -10 -15 -42 0 -50 C15 -42 17 -10 0 4 Z M0 4 C-6 -12 -6 -40 0 -50 M0 4 C6 -12 6 -40 0 -50" fill="none"/>
+        <rect x="-5" y="4" width="10" height="42" rx="5" fill="${d.destaque}"/></g>
+      <g transform="rotate(32)"><path d="M-13 4 L-13 -36 Q-13 -52 0 -52 Q13 -52 13 -36 L13 4 Z" fill="${d.creme}"/>
+        <rect x="-4.5" y="4" width="9" height="42" rx="4.5" fill="${d.destaque}"/></g>`;
 
   // Nome em até 2 palavras grandes, ajustado à largura
   document.getElementById("s").innerHTML = `
@@ -65,6 +91,16 @@
       <path d="M-150 0 C-100 -12 -50 12 -16 0"/><path d="M150 0 C100 -12 50 12 16 0"/>
       <rect x="-8" y="-8" width="16" height="16" transform="rotate(45)" fill="${d.destaque}" stroke="none"/>
     </g>`;
+  if (d.icone === "chef") {
+    // Retrato ocupa mais altura: desce o nome e troca o losango pelos utensílios
+    const s = document.getElementById("s");
+    s.querySelector("#nome").setAttribute("y", "612");
+    s.querySelector("#sub").setAttribute("y", "700");
+    const orn = s.querySelector("#sub").nextElementSibling;
+    orn.setAttribute("transform", "translate(540 800)");
+    orn.setAttribute("stroke-linejoin", "round");
+    orn.innerHTML = `<path d="M-80 4 C-120 -10 -150 16 -195 2"/><path d="M80 4 C120 -10 150 16 195 2"/><g transform="scale(1.4)">` + UTENSILIOS + `</g>`;
+  }
 
   document.fonts.ready.then(() => {
     const t = document.getElementById("nome");
