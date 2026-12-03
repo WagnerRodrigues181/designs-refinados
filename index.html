@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Cardápio Digital Profissional em até 48h | Designs Refinados</title>
+  <meta name="description" content="Cardápios e catálogos digitais elegantes para confeitarias, docerias e salgaderias. Pronto em até 48 horas, para enviar no WhatsApp e no Instagram." />
+  <meta name="theme-color" content="#2a1215" />
+
+  <!-- Prévia do link no WhatsApp/Instagram. Se o seu domínio no Vercel for outro, troque as URLs abaixo. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Seu cardápio digital profissional em até 48h" />
+  <meta property="og:description" content="Pare de mandar foto solta e lista de preço no WhatsApp. Veja o catálogo real que entreguei para uma confeitaria." />
+  <meta property="og:image" content="https://designs-refinados.vercel.app/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://designs-refinados.vercel.app/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/portfolio/mirian/pagina-01.webp" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Barra de urgência -->
+  <div class="topbar" role="note">
+    <span class="pulse" aria-hidden="true"></span>
+    <span>Agenda desta semana: <strong><span data-cfg="vagasRestantes">2</span> de <span data-cfg="vagasPorSemana">3</span> vagas livres</strong> · entrega em até 48h</span>
+  </div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#topo" class="logo" aria-label="Início">
+        <span class="logo__mark" aria-hidden="true">✦</span>
+        <span class="logo__text" data-cfg="marca">Designs Refinados</span>
+      </a>
+      <nav class="nav" aria-label="Seções">
+        <a href="#portfolio">Portfólio</a>
+        <a href="#pacotes">Pacotes</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <a class="btn btn--small btn--wa" data-wa="geral" href="#">
+        <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
+        <span>Chamar no WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="topo">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="greeting" id="greeting" hidden></p>
+          <p class="eyebrow">Para confeitarias, docerias e salgaderias</p>
+          <h1>Seu cardápio digital <em>profissional</em>, pronto em até <span class="hl">48&nbsp;horas</span>.</h1>
+          <p class="lead">
+            Chega de mandar foto solta e lista de preço digitada no WhatsApp.
+            Eu transformo o que você já vende em um catálogo elegante, que faz o
+            cliente <strong>confiar, escolher mais rápido e pagar o seu preço</strong>.
+          </p>
+
+          <div class="hero__ctas">
+            <a class="btn btn--wa btn--big" data-wa="hero" href="#">
+              <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
+              Quero o meu em 48h
+            </a>
+            <a class="btn btn--ghost btn--big" href="#portfolio">Ver um cardápio real que entreguei</a>
+          </div>
+
+          <ul class="checks">
+            <li>Você paga só 50% para começar</li>
+            <li>Ajustes inclusos até você aprovar</li>
+            <li>Pode mandar tudo bagunçado — eu organizo</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="phone" aria-label="Exemplo de cardápio digital no celular">
+            <div class="phone__notch" aria-hidden="true"></div>
+            <div class="phone__screen" id="phoneScreen">
+              <img src="assets/portfolio/mirian/pagina-01.webp" alt="Capa do catálogo da Mirian Quitutes" width="720" height="1279" class="is-active" />
+            </div>
+          </div>
+          <div class="badge badge--a">
+            <strong>11 páginas</strong>
+            <span>entregues para a Mirian Quitutes</span>
+          </div>
+          <div class="badge badge--b">
+            <strong>⏱ 48h</strong>
+            <span>do briefing à entrega</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIXA DE BENEFÍCIOS RÁPIDOS -->
+    <section class="strip" aria-label="Destaques">
+      <div class="container strip__grid">
+        <div><strong>48h</strong><span>prazo de entrega</span></div>
+        <div><strong>50%</strong><span>só para começar</span></div>
+        <div><strong>100%</strong><span>feito à mão, para a sua marca</span></div>
+        <div><strong>1 link</strong><span>pra enviar pra todo mundo</span></div>
+      </div>
+    </section>
+
+    <!-- NATAL / URGÊNCIA REAL -->
+    <section class="season">
+      <div class="container season__inner">
+        <div class="season__icon" aria-hidden="true">🎄</div>
+        <div>
+          <h2>Dezembro é o mês que mais vende encomenda.</h2>
+          <p>Natal, confraternizações, Ano Novo… Quem já tem um cardápio bonito pronto para enviar <strong>fecha pedido enquanto o concorrente ainda está digitando preço</strong>. Dá tempo de você entrar nessa — mas só se começar agora.</p>
+        </div>
+        <a class="btn btn--wa" data-wa="natal" href="#">
+          <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
+          Quero o meu antes do Natal
+        </a>
+      </div>
+    </section>
+
+    <!-- ANTES x DEPOIS -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Seja sincera: qual dos dois passa mais confiança?</p>
+          <h2>O cliente decide em segundos se você é “amadora” ou <em>profissional</em>.</h2>
+          <p class="sub">Seus doces podem ser os melhores do bairro. Mas, pelo WhatsApp, o cliente só enxerga o que você manda pra ele.</p>
+        </div>
+
+        <div class="compare">
+          <article class="compare__card compare__card--before">
+            <span class="tag tag--bad">Antes</span>
+            <div class="chat" aria-label="Exemplo de mensagem de preços desorganizada">
+              <div class="chat__bubble">
+                oii boa tarde!! segue os valores<br>
+                bolo 15 fatias 180 30 fatias 270<br>
+                40 fatia 330 e 60 450<br>
+                brigadeiro 190 o cento, os especiais 230 e gourmet 360<br>
+                salgado a partir de 100 o cento minimo 200 un<br>
+                recheios tem varios me fala q te mando 😊
+                <span class="chat__time">14:32</span>
+              </div>
+              <div class="chat__photos" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="chat__bubble chat__bubble--in">
+                ah ok… vou ver e te falo 👍
+                <span class="chat__time">14:51</span>
+              </div>
+            </div>
+            <ul class="xlist">
+              <li>Cliente se perde e some</li>
+              <li>Você repete as mesmas respostas o dia todo</li>
+              <li>Parece caro, porque não parece especial</li>
+            </ul>
+          </article>
+
+          <article class="compare__card compare__card--after">
+            <span class="tag tag--good">Depois</span>
+            <div class="compare__imgs">
+              <img src="assets/portfolio/mirian/pagina-05.webp" alt="Página de bolos e valores do catálogo da Mirian Quitutes" loading="lazy" width="720" height="1279" />
+              <img src="assets/portfolio/mirian/pagina-07.webp" alt="Página de doces especiais do catálogo da Mirian Quitutes" loading="lazy" width="720" height="1279" />
+            </div>
+            <ul class="vlist">
+              <li>Cliente vê tudo, escolhe sozinha e já chega decidida</li>
+              <li>Você manda 1 arquivo e economiza horas de conversa</li>
+              <li>Seu preço passa a fazer sentido — é coisa de marca</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFÓLIO -->
+    <section class="section section--dark" id="portfolio">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow eyebrow--light">Caso real · entregue para uma confeitaria do meu bairro</p>
+          <h2>Catálogo <em>Mirian Quitutes</em></h2>
+          <p class="sub">11 páginas: capa, apresentação, bolos (massas, recheios, decoração e valores), doces tradicionais, especiais e gourmet, salgados e regras de encomenda. Toque em qualquer página para ver em tela cheia.</p>
+        </div>
+
+        <div class="gallery" id="gallery" tabindex="0" aria-label="Páginas do catálogo. Arraste para o lado."></div>
+        <div class="gallery__ctrl">
+          <button type="button" class="gallery__btn" data-dir="-1" aria-label="Páginas anteriores">‹</button>
+          <span class="gallery__hint">arraste para ver as 11 páginas</span>
+          <button type="button" class="gallery__btn" data-dir="1" aria-label="Próximas páginas">›</button>
+        </div>
+
+        <div class="case">
+          <div class="case__item">
+            <strong>O desafio</strong>
+            <p>Mais de 20 anos de confeitaria, dezenas de sabores e preços espalhados em mensagens. O cliente não tinha onde ver tudo.</p>
+          </div>
+          <div class="case__item">
+            <strong>O que eu fiz</strong>
+            <p>Identidade elegante a partir da logo dela, organização por categoria, passo a passo para montar o bolo e regras de pagamento claras.</p>
+          </div>
+          <div class="case__item">
+            <strong>O resultado</strong>
+            <p>Um catálogo que ela envia em 1 clique, que valoriza o produto e responde as dúvidas antes mesmo de o cliente perguntar.</p>
+          </div>
+        </div>
+
+        <figure class="testimonial" id="testimonial" hidden>
+          <blockquote id="testimonialText"></blockquote>
+          <figcaption id="testimonialAuthor"></figcaption>
+        </figure>
+
+        <div class="center">
+          <a class="btn btn--wa btn--big" data-wa="portfolio" href="#">
+            <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
+            Quero um desse para o meu negócio
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- POR QUE VENDE MAIS -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Não é só “ficar bonito”</p>
+          <h2>Um bom cardápio trabalha por você <em>24 horas por dia</em>.</h2>
+        </div>
+        <div class="benefits">
+          <div class="benefit">
+            <span class="benefit__ico" aria-hidden="true">💎</span>
+            <h3>Justifica o seu preço</h3>
+            <p>Apresentação profissional muda a percepção de valor. O cliente para de pechinchar quando enxerga capricho.</p>
+          </div>
+          <div class="benefit">
+            <span class="benefit__ico" aria-hidden="true">⏳</span>
+            <h3>Economiza seu tempo</h3>
+            <p>Sabores, tamanhos, valores, pedido mínimo, forma de pagamento: tudo respondido em um único arquivo.</p>
+          </div>
+          <div class="benefit">
+            <span class="benefit__ico" aria-hidden="true">🛒</span>
+            <h3>Aumenta o ticket</h3>
+            <p>Quando o cliente vê a linha gourmet e os salgados ao lado do bolo, ele leva mais coisa no mesmo pedido.</p>
+          </div>
+          <div class="benefit">
+            <span class="benefit__ico" aria-hidden="true">📲</span>
+            <h3>Vai de mão em mão</h3>
+            <p>Um catálogo bonito é encaminhado para a família, para o grupo da firma, para a amiga que vai fazer festa…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULADORA -->
+    <section class="section section--soft">
+      <div class="container calc">
+        <div class="calc__copy">
+          <p class="eyebrow">Faça a conta comigo</p>
+          <h2>Ele se paga com <em>uma única encomenda</em>.</h2>
+          <p class="sub">Arraste e coloque quanto vale, em média, uma encomenda sua.</p>
+        </div>
+        <div class="calc__box">
+          <label for="ticket" class="calc__label">Sua encomenda média</label>
+          <output id="ticketOut" class="calc__value">R$ 270</output>
+          <input type="range" id="ticket" min="50" max="800" step="10" value="270" />
+          <div class="calc__result" id="calcResult" aria-live="polite"></div>
+          <p class="calc__note">Exemplo real: um bolo de 30 fatias no catálogo da Mirian custa R$ 270.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACOTES -->
+    <section class="section" id="pacotes">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Preço de lançamento · para os primeiros clientes</p>
+          <h2>Escolha o seu e receba em <em>até 48h</em>.</h2>
+          <p class="sub">Esses valores são do lançamento do meu portfólio e vão subir conforme a agenda encher.</p>
+        </div>
+
+        <div class="countdown" id="countdown" hidden>
+          <span>Condição de lançamento termina em</span>
+          <div class="countdown__clock">
+            <div><b id="cdD">0</b><small>dias</small></div>
+            <div><b id="cdH">00</b><small>horas</small></div>
+            <div><b id="cdM">00</b><small>min</small></div>
+            <div><b id="cdS">00</b><small>seg</small></div>
+          </div>
+        </div>
+
+        <div class="plans" id="plans"></div>
+
+        <p class="plans__pay">
+          💳 <strong>50% para começar, 50% só na entrega, depois que você aprovar.</strong> Pix ou cartão.
+        </p>
+      </div>
+    </section>
+
+    <!-- CAPA GRÁTIS (reciprocidade) -->
+    <section class="gift" id="capa-gratis" hidden>
+      <div class="container gift__inner">
+        <div class="gift__ribbon" aria-hidden="true">GRÁTIS</div>
+        <div>
+          <h2>Ainda em dúvida? Eu faço a <em>capa do seu cardápio de graça</em>.</h2>
+          <p>Me manda o @ do seu Instagram (ou sua logo) e eu crio a capa com a cara da sua marca, sem compromisso. Gostou? A gente continua. Não gostou? Fica de presente.</p>
+        </div>
+        <a class="btn btn--gold btn--big" data-wa="capa" href="#">
+          <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
+          Quero minha capa grátis
+        </a>
+      </div>
+    </section>
+
+    <!-- OUTROS SERVIÇOS -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Também faço</p>
+          <h2>Tudo o que o seu negócio precisa para <em>parecer grande</em>.</h2>
+          <p class="sub">Atendo confeitarias, salgaderias, marmitarias, lanchonetes, lojinhas, estética, artesanato… qualquer negócio que vende pelo WhatsApp e Instagram.</p>
+        </div>
+        <div class="services">
+          <div class="service"><span aria-hidden="true">📖</span><h3>Catálogo de produtos</h3><p>Para loja de roupa, cosméticos, artesanato, presentes.</p></div>
+          <div class="service"><span aria-hidden="true">🔗</span><h3>Página “link na bio”</h3><p>Uma página sua com WhatsApp, cardápio, endereço e redes.</p></div>
+          <div class="service"><span aria-hidden="true">🌐</span><h3>Site simples</h3><p>Seu negócio no Google com um site rápido, bonito e no seu nome.</p></div>
+          <div class="service"><span aria-hidden="true">📱</span><h3>Tabela para Stories</h3><p>Preços e sabores no formato certinho para postar.</p></div>
+          <div class="service"><span aria-hidden="true">⭐</span><h3>Capas de Destaque</h3><p>Seu Instagram organizado e com a mesma identidade.</p></div>
+          <div class="service"><span aria-hidden="true">🎁</span><h3>Cardápio de datas</h3><p>Natal, Páscoa, Dia das Mães, kits e encomendas especiais.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="section section--soft" id="como-funciona">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Simples assim</p>
+          <h2>Você só precisa de <em>10 minutos</em>. O resto é comigo.</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="steps__n">1</span>
+            <h3>Me chama no WhatsApp</h3>
+            <p>Mande suas fotos, sabores e preços do jeito que estiverem — print, áudio, foto do caderno. Eu organizo.</p>
+          </li>
+          <li>
+            <span class="steps__n">2</span>
+            <h3>Receba em até 48h</h3>
+            <p>Você recebe a primeira versão completa direto no seu WhatsApp, pronta para revisar.</p>
+          </li>
+          <li>
+            <span class="steps__n">3</span>
+            <h3>Aprove e comece a vender</h3>
+            <p>Ajusto o que você quiser, você aprova e já pode enviar para os clientes no mesmo dia.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- GARANTIA + ESCASSEZ HONESTA -->
+    <section class="section">
+      <div class="container trust">
+        <div class="trust__card">
+          <div class="seal" aria-hidden="true"><span>Risco<br>zero</span></div>
+          <h3>Minha garantia</h3>
+          <p>Não gostou da primeira versão? <strong>Eu refaço o layout do zero, sem custo.</strong> E os outros 50% você só paga depois de aprovar o resultado final.</p>
+        </div>
+        <div class="trust__card">
+          <div class="seal seal--alt" aria-hidden="true"><span><b data-cfg="vagasPorSemana">3</b><br>por semana</span></div>
+          <h3>Por que poucas vagas?</h3>
+          <p>Eu faço cada cardápio pessoalmente, um por um. Para cumprir as 48h com qualidade, aceito no máximo <strong><span data-cfg="vagasPorSemana">3</span> projetos por semana</strong>. Hoje restam <strong><span data-cfg="vagasRestantes">2</span></strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--soft" id="duvidas">
+      <div class="container faq">
+        <div class="section__head">
+          <p class="eyebrow">Dúvidas frequentes</p>
+          <h2>Respondendo antes de você <em>perguntar</em>.</h2>
+        </div>
+        <details>
+          <summary>As 48h contam a partir de quando?</summary>
+          <p>A partir do momento em que você me envia as informações (fotos, sabores e preços) e o sinal de 50%. Se faltar alguma coisa, eu te aviso logo no começo para não atrasar.</p>
+        </details>
+        <details>
+          <summary>Não tenho fotos profissionais. Dá certo mesmo assim?</summary>
+          <p>Dá! As fotos do catálogo da Mirian foram tiradas no celular. Eu faço o recorte, o enquadramento e o ajuste de luz e cor para elas ficarem bonitas no layout.</p>
+        </details>
+        <details>
+          <summary>Preciso entender de computador ou de design?</summary>
+          <p>Não. Tudo acontece pelo WhatsApp. Você me manda as informações e recebe o arquivo pronto para encaminhar.</p>
+        </details>
+        <details>
+          <summary>Em que formato eu recebo?</summary>
+          <p>Em PDF leve, pensado para abrir rápido no celular e enviar pelo WhatsApp. No pacote Completo também vão as páginas em imagem para Stories, e no Cardápio Online você ganha um link próprio para colocar na bio.</p>
+        </details>
+        <details>
+          <summary>E se eu mudar um preço ou um sabor depois?</summary>
+          <p>Pequenas alterações de texto e preço nos primeiros 30 dias são por minha conta. Depois disso, as atualizações têm um valor simbólico.</p>
+        </details>
+        <details>
+          <summary>Como você entrega tão rápido?</summary>
+          <p>Eu tenho um processo bem definido e uso ferramentas modernas de design e inteligência artificial para acelerar a parte técnica. Assim, o meu tempo vai para o que importa: deixar o cardápio com a cara da sua marca.</p>
+        </details>
+        <details>
+          <summary>Como funciona o pagamento?</summary>
+          <p>50% por Pix para reservar sua vaga e começar, e os outros 50% na entrega, depois que você aprovar. Também aceito cartão.</p>
+        </details>
+        <details>
+          <summary>Não sou confeiteira. Serve para mim?</summary>
+          <p>Serve! Salgados, marmitas, lanches, açaí, loja de roupa, cosméticos, estética… Se você vende pelo WhatsApp ou Instagram, um catálogo profissional vai te ajudar.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="final">
+      <div class="container final__inner">
+        <p class="eyebrow eyebrow--light">Imagine daqui a 48 horas…</p>
+        <h2>Uma cliente pergunta “quanto custa?” e você responde com <em>um catálogo lindo</em>, em 1 clique.</h2>
+        <p class="sub">Restam <strong><span data-cfg="vagasRestantes">2</span> vagas</strong> nesta semana. Me chama agora e garanta a sua.</p>
+        <a class="btn btn--wa btn--big" data-wa="final" href="#">
+          <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
+          Garantir minha vaga no WhatsApp
+        </a>
+        <p class="final__small">Resposta rápida · sem compromisso · sem enrolação</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <span class="logo__text" data-cfg="marca">Designs Refinados</span>
+        <p>Cardápios e catálogos digitais por <span data-cfg="nome">Wagner Rodrigues</span>.</p>
+      </div>
+      <div class="footer__links">
+        <a data-wa="geral" href="#">WhatsApp</a>
+        <a id="igLink" href="#" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <p class="footer__note">Catálogo da Mirian Quitutes exibido como exemplo de trabalho realizado.</p>
+  </footer>
+
+  <!-- Barra fixa no celular -->
+  <div class="mobilebar">
+    <div class="mobilebar__txt"><strong>Pronto em 48h</strong><span><span data-cfg="vagasRestantes">2</span> vagas esta semana</span></div>
+    <a class="btn btn--wa" data-wa="mobilebar" href="#">
+      <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
+      Quero o meu
+    </a>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Página do catálogo em tela cheia">
+    <button class="lightbox__close" id="lbClose" aria-label="Fechar">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Página anterior">‹</button>
+    <img id="lbImg" alt="" />
+    <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Próxima página">›</button>
+    <span class="lightbox__count" id="lbCount"></span>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36a9.38 9.38 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43M20.08 3.9A11.3 11.3 0 0 0 12.05.58C5.79.58.7 5.67.7 11.93c0 2 .52 3.95 1.52 5.67L.6 23.5l6.03-1.58a11.3 11.3 0 0 0 5.42 1.38h.01c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.88-3.33-8.03"/></symbol>
+  </svg>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
