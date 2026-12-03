@@ -67,7 +67,7 @@
   const badge = document.getElementById("badge");
   if (n.logo) { const i = document.createElement("img"); i.src = n.logo; badge.appendChild(i); } else badge.remove();
   document.getElementById("title").textContent = d.titulo || "Doces";
-  if (n.novaLogo) document.body.classList.add("selo");
+  if (n.novaLogo || n.selo) document.body.classList.add("selo");
   document.getElementById("sub").textContent = d.subtitulo || "";
   const cards = document.getElementById("cards");
   (d.secoes || []).forEach(sec => {
